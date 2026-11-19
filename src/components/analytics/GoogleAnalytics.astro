@@ -10,7 +10,7 @@ const shouldLoadGA = import.meta.env.PROD && GA_MEASUREMENT_ID;
     <div id="consent-banner" hidden role="dialog" aria-label="Einwilligung in die Webanalyse" class="fixed bottom-0 left-0 right-0 z-[60] bg-ink text-white border-t-[3px] border-marker">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row lg:items-center gap-4">
         <p class="text-sm text-white/80 leading-relaxed flex-1">
-          Dürfen wir mit Google Analytics messen, wie unsere Website genutzt wird? Dabei werden Cookies gesetzt und Daten an Google übermittelt, auch in die USA. Sie können die Entscheidung jederzeit im Footer ändern. <a href="/datenschutz/" class="underline underline-offset-2 hover:text-marker">Details</a>
+          Dürfen wir mit Google Analytics messen, wie unsere Website genutzt wird und ob Anfragen über unsere Google-Anzeigen kommen? Dabei werden Cookies gesetzt und Daten an Google übermittelt, auch in die USA. Sie können die Entscheidung jederzeit im Footer ändern. <a href="/datenschutz/" class="underline underline-offset-2 hover:text-marker">Details</a>
         </p>
         <div class="flex gap-3 shrink-0">
           <button type="button" id="consent-deny" class="btn btn-outline text-white flex-1 lg:flex-none">Ablehnen</button>
@@ -39,6 +39,14 @@ const shouldLoadGA = import.meta.env.PROD && GA_MEASUREMENT_ID;
           loaded = true;
           window.dataLayer = window.dataLayer || [];
           window.gtag = function () { window.dataLayer.push(arguments); };
+          // This only runs after opt-in, so "granted" mirrors the visitor's choice. Google Ads
+          // ignores EEA conversions without these consent signals. No ad personalisation.
+          window.gtag('consent', 'default', {
+            analytics_storage: 'granted',
+            ad_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'denied'
+          });
           window.gtag('js', new Date());
           window.gtag('config', GA_MEASUREMENT_ID, { anonymize_ip: true });
           var s = document.createElement('script');
@@ -49,7 +57,7 @@ const shouldLoadGA = import.meta.env.PROD && GA_MEASUREMENT_ID;
         function clearCookies() {
           document.cookie.split(';').forEach(function (c) {
             var name = c.split('=')[0].trim();
-            if (name.indexOf('_ga') === 0) {
+            if (name.indexOf('_ga') === 0 || name.indexOf('_gcl') === 0) {
               document.cookie = name + '=; Max-Age=0; path=/; domain=.' + location.hostname;
               document.cookie = name + '=; Max-Age=0; path=/';
             }
