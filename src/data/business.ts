@@ -15,7 +15,7 @@ export const business = {
   region: 'Baden-Württemberg',
   geo: { latitude: 48.8951, longitude: 9.2742 },
   // Update together when the Google profile changes: shown as a dated snapshot.
-  rating: { value: '4,9', count: 19, asOf: 'Oktober 2026' },
+  rating: { value: '5,0', count: 20, asOf: 'Dezember 2026' },
   googleMaps: 'https://www.google.com/maps/place/Gartenbau+Z.M./data=!4m2!3m1!1s0x2625cb54a6bf6c4d:0x872a71cf99053f99',
   googleReview: 'https://g.page/r/CZk_BZnPcSqHEB0/review',
   directory: 'https://www.11880.com/branchenbuch/remseck-am-neckar/170211840B113473726/gartenbau-z-m.html',
