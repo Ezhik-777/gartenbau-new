@@ -3,6 +3,8 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { services } from '../../data/business';
 import BeforeAfterSlider from '../../components/gallery/BeforeAfterSlider';
 import { getCollection, render } from 'astro:content';
 
@@ -28,6 +30,16 @@ const categoryLabels: Record<string, string> = {
 };
 
 const categoryLabel = categoryLabels[entry.data.category] ?? entry.data.category;
+
+const categoryServices: Record<string, string> = {
+  gartengestaltung: 'gartengestaltung',
+  naturstein: 'natursteinarbeiten',
+  terrasse: 'terrassenbau',
+  pflaster: 'pflasterarbeiten',
+  sichtschutz: 'sichtschutz',
+};
+const serviceSlug = categoryServices[entry.data.category];
+const serviceName = services.find((s) => s.slug === serviceSlug)?.name;
 ---
 
 <MainLayout
@@ -70,8 +82,8 @@ const categoryLabel = categoryLabels[entry.data.category] ?? entry.data.category
           </div>
         )}
         <div class="flex items-baseline gap-2">
-          <dt class="text-white/50">Kategorie</dt>
-          <dd class="text-white">{categoryLabel}</dd>
+          <dt class="text-white/50">Leistung</dt>
+          <dd><a href={`/leistungen/${serviceSlug}/`} class="text-white underline decoration-marker decoration-2 underline-offset-4 hover:text-marker transition-colors">{categoryLabel}</a></dd>
         </div>
       </dl>
     </div>
@@ -177,18 +189,7 @@ const categoryLabel = categoryLabels[entry.data.category] ?? entry.data.category
     </section>
   )}
 
-  <!-- CTA-Band -->
-  <section class="py-20 md:py-28 bg-pine text-white">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6 text-center">
-      <p class="eyebrow eyebrow-light justify-center">Kontakt</p>
-      <h2 class="font-display font-extrabold uppercase text-white text-3xl md:text-4xl mt-5" style="font-stretch: 118%;">Ähnliches Projekt geplant?</h2>
-      <p class="text-white/70 mt-4 text-lg">Kostenlose Erstberatung — vor Ort und unverbindlich.</p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
-        <a href="/#kontakt" class="btn btn-primary">Kostenlose Beratung anfragen</a>
-        <a href="tel:+491782747470" class="btn btn-outline text-white">+49 178 2747470</a>
-      </div>
-    </div>
-  </section>
+  <ContactForm service={serviceName} />
 
   <Footer />
 </MainLayout>

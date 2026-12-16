@@ -2,6 +2,7 @@
 import MainLayout from '../../layouts/MainLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
+import ContactForm from '../../components/ContactForm.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 
@@ -54,18 +55,7 @@ const sorted = projects.sort((a, b) => b.data.date.getTime() - a.data.date.getTi
     </div>
   </main>
 
-  <!-- CTA-Band -->
-  <section class="py-20 md:py-28 bg-pine text-white">
-    <div class="mx-auto max-w-3xl px-4 sm:px-6 text-center">
-      <p class="eyebrow eyebrow-light justify-center">Kontakt</p>
-      <h2 class="font-display font-extrabold uppercase text-white text-3xl md:text-4xl mt-5" style="font-stretch: 118%;">Projekt besprechen?</h2>
-      <p class="text-white/70 mt-4 text-lg">Kostenlose Erstberatung — vor Ort und unverbindlich.</p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
-        <a href="/#kontakt" class="btn btn-primary">Kostenlose Beratung anfragen</a>
-        <a href="tel:+491782747470" class="btn btn-outline text-white">+49 178 2747470</a>
-      </div>
-    </div>
-  </section>
+  <ContactForm />
 
   <Footer />
 </MainLayout>

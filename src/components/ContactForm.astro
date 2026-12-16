@@ -1,5 +1,12 @@
 ---
 // ContactForm.astro v8.0 — «Projektanfrage»: mono labels, marker submit, pine info card
+import { services } from '../data/business';
+
+interface Props {
+  /** Service name to preselect, e.g. on a service landing page. */
+  service?: string;
+}
+const { service } = Astro.props;
 ---
 
 <section id="kontakt" class="py-20 md:py-28 bg-paper">
@@ -95,14 +102,9 @@
                 class="w-full bg-paper border border-line rounded-md px-4 py-3 text-ink focus:border-moss focus:ring-2 focus:ring-moss/15 outline-none transition-colors appearance-none bg-[url('data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2212%22%20height%3D%228%22%20viewBox%3D%220%200%2012%208%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M1%201.5L6%206.5L11%201.5%22%20stroke%3D%22%2355605a%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E')] bg-[length:12px_8px] bg-[right_1rem_center] bg-no-repeat"
               >
                 <option value="">Bitte wählen...</option>
-                <option value="Gartengestaltung">Gartengestaltung</option>
-                <option value="Natursteinarbeiten">Natursteinarbeiten</option>
-                <option value="Terrassenbau">Terrassenbau</option>
-                <option value="Pflasterarbeiten">Pflasterarbeiten</option>
-                <option value="Landschaftsbau">Landschaftsbau</option>
-                <option value="Rollrasen">Rollrasen</option>
-                <option value="Sichtschutz">Sichtschutz</option>
-                <option value="Hausmeisterservice">Hausmeisterservice</option>
+                {services.map((s) => (
+                  <option value={s.name} selected={s.name === service}>{s.name}</option>
+                ))}
                 <option value="Sonstiges">Sonstiges</option>
               </select>
             </div>

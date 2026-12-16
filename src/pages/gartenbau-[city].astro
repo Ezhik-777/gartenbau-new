@@ -2,6 +2,7 @@
 import MainLayout from '../layouts/MainLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { cities, type City } from '../data/cities';
 import { business, services } from '../data/business';
 
@@ -74,6 +75,10 @@ const faqSchema = {
       <p class="eyebrow eyebrow-light">{city.distanceKm === 0 ? 'Unser Standort' : `Ca. ${city.distanceKm} km von Remseck`}</p>
       <h1 class="font-display font-extrabold uppercase text-white text-4xl md:text-5xl lg:text-6xl mt-5" style="font-stretch: 118%;">Gartenbau in {city.name}</h1>
       <p class="text-white/70 text-lg md:text-xl mt-5 max-w-2xl">{city.intro}</p>
+      <div class="flex flex-col sm:flex-row gap-3 mt-8">
+        <a href="#kontakt" class="btn btn-primary">Kostenlose Beratung anfragen</a>
+        <a href={`tel:${business.phone}`} class="btn btn-outline text-white">{business.phoneDisplay}</a>
+      </div>
     </div>
   </section>
 
@@ -140,17 +145,7 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="py-20 md:py-28 bg-pine text-white">
-      <div class="mx-auto max-w-3xl px-4 sm:px-6 text-center">
-        <p class="eyebrow eyebrow-light justify-center">Kontakt</p>
-        <h2 class="font-display font-extrabold uppercase text-white text-3xl md:text-4xl mt-5" style="font-stretch: 118%;">Projekt in {city.name}?</h2>
-        <p class="text-white/70 mt-4 text-lg">Kostenlose Erstberatung, vor Ort und unverbindlich.</p>
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-8">
-          <a href="/#kontakt" class="btn btn-primary">Kostenlose Beratung anfragen</a>
-          <a href={`tel:${business.phone}`} class="btn btn-outline text-white">{business.phoneDisplay}</a>
-        </div>
-      </div>
-    </section>
+    <ContactForm />
   </main>
 
   <Footer />
