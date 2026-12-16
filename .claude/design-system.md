@@ -48,7 +48,7 @@
 - Header: fixed, фон paper/92 + blur, нижняя hairline `border-line`. Логотип:
   жёлтый квадратик 10px + «GARTENBAU Z.M.» (display, 800, stretch 118%). Нав-ссылки:
   mono uppercase 12.5px, активная — жёлтое подчёркивание 2px. Справа CTA-кнопка телефона (btn-primary, компактная).
-- Hero подстраниц: тёмная секция `bg-pine text-white pt-32 pb-16`: mono-breadcrumb
+- Hero подстраниц: тёмная секция `bg-pine text-white pt-24 pb-14 md:pt-40 md:pb-20`: mono-breadcrumb
   (серо-зелёный, `/` разделители), H1 display uppercase, подзаголовок bark-светлый,
   справа/снизу опционально mono-факты. Без волнистых SVG-разделителей (удалены навсегда).
 - Секции контента: чередование `bg-paper` и `bg-stone`, py-20 md:py-28.

@@ -8,13 +8,13 @@ const shouldLoadGA = import.meta.env.PROD && GA_MEASUREMENT_ID;
 {shouldLoadGA && (
   <>
     <div id="consent-banner" hidden role="dialog" aria-label="Einwilligung in die Webanalyse" class="fixed bottom-0 left-0 right-0 z-[60] bg-ink text-white border-t-[3px] border-marker">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row lg:items-center gap-4">
-        <p class="text-sm text-white/80 leading-relaxed flex-1">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 sm:py-5 flex flex-col lg:flex-row lg:items-center gap-3 sm:gap-4">
+        <p class="text-[0.8125rem] leading-snug sm:text-sm sm:leading-relaxed text-white/80 flex-1">
           Dürfen wir mit Google Analytics messen, wie unsere Website genutzt wird und ob Anfragen über unsere Google-Anzeigen kommen? Dabei werden Cookies gesetzt und Daten an Google übermittelt, auch in die USA. Sie können die Entscheidung jederzeit im Footer ändern. <a href="/datenschutz/" class="underline underline-offset-2 hover:text-marker">Details</a>
         </p>
         <div class="flex gap-3 shrink-0">
-          <button type="button" id="consent-deny" class="btn btn-outline text-white flex-1 lg:flex-none">Ablehnen</button>
-          <button type="button" id="consent-allow" class="btn btn-primary flex-1 lg:flex-none">Zustimmen</button>
+          <button type="button" id="consent-deny" class="btn btn-outline text-white max-sm:py-3 flex-1 lg:flex-none">Ablehnen</button>
+          <button type="button" id="consent-allow" class="btn btn-primary max-sm:py-3 flex-1 lg:flex-none">Zustimmen</button>
         </div>
       </div>
     </div>

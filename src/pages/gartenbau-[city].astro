@@ -61,9 +61,9 @@ const faqSchema = {
 >
   <Header />
 
-  <section class="bg-pine text-white pt-32 pb-14 md:pt-40 md:pb-20">
+  <section class="bg-pine text-white pt-24 pb-14 md:pt-40 md:pb-20">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <nav aria-label="Breadcrumb" class="mb-8">
+      <nav aria-label="Breadcrumb" class="mb-6 md:mb-8">
         <ol class="flex items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.14em] text-white/50">
           <li><a href="/" class="hover:text-marker transition-colors">Home</a></li>
           <li aria-hidden="true">/</li>
@@ -75,7 +75,7 @@ const faqSchema = {
       <p class="eyebrow eyebrow-light">{city.distanceKm === 0 ? 'Unser Standort' : `Ca. ${city.distanceKm} km von Remseck`}</p>
       <h1 class="font-display font-extrabold uppercase text-white text-4xl md:text-5xl lg:text-6xl mt-5" style="font-stretch: 118%;">Gartenbau in {city.name}</h1>
       <p class="text-white/70 text-lg md:text-xl mt-5 max-w-2xl">{city.intro}</p>
-      <div class="flex flex-col sm:flex-row gap-3 mt-8">
+      <div class="flex flex-col sm:flex-row gap-3 mt-6 md:mt-8">
         <a href="#kontakt" class="btn btn-primary">Kostenlose Beratung anfragen</a>
         <a href={`tel:${business.phone}`} class="btn btn-outline text-white">{business.phoneDisplay}</a>
       </div>
