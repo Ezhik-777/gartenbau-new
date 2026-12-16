@@ -59,6 +59,9 @@ const { title, description, canonical, ogImage, ogType, noindex } = Astro.props;
 
   <!-- Scroll reveal observer -->
   <script>
+    // Imported here so the entry URL is captured on whichever page the visit starts.
+    import '../utils/adEntry';
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

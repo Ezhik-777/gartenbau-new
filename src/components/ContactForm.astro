@@ -269,6 +269,8 @@ const { service } = Astro.props;
 </style>
 
 <script>
+  import { adEntryPage } from '../utils/adEntry';
+
   // ClientRouter swaps pages without a reload, so bind on every page load
   function initContactForm() {
   const form = document.getElementById('contact-form') as HTMLFormElement;
@@ -302,6 +304,8 @@ const { service } = Astro.props;
 
       try {
         const data = new FormData(form);
+        // Works without analytics consent: tells us which requests the ads produced.
+        if (adEntryPage) data.append('Herkunft', `Google-Anzeige, Einstieg über ${adEntryPage}`);
         const res = await fetch(form.action, {
           method: 'POST',
           body: data,
