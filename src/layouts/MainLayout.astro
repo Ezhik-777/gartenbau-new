@@ -87,6 +87,25 @@ const { title, description, canonical, ogImage, ogType, noindex } = Astro.props;
 
     initReveal();
     document.addEventListener('astro:page-load', initReveal);
+
+    // Cloudflare's e-mail obfuscation decodes addresses only on a full page load. After a
+    // ClientRouter navigation they would stay as "[email protected]" with a dead link.
+    function decodeCfEmail(hex: string) {
+      const key = parseInt(hex.slice(0, 2), 16);
+      let email = '';
+      for (let i = 2; i < hex.length; i += 2) {
+        email += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16) ^ key);
+      }
+      return email;
+    }
+    document.addEventListener('astro:page-load', () => {
+      document.querySelectorAll<HTMLElement>('.__cf_email__[data-cfemail]').forEach((el) => {
+        el.replaceWith(decodeCfEmail(el.dataset.cfemail!));
+      });
+      document.querySelectorAll<HTMLAnchorElement>('a[href^="/cdn-cgi/l/email-protection#"]').forEach((a) => {
+        a.href = `mailto:${decodeCfEmail(a.getAttribute('href')!.split('#')[1])}`;
+      });
+    });
   </script>
 
 </body>
